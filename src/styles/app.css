@@ -1,0 +1,215 @@
+/* 霓虹配对 · 共用部件 */
+
+.page{position:relative;min-height:100dvh}
+.page--home{
+  background-image:
+    radial-gradient(80% 30% at 50% 0%, rgba(255,46,136,.20), transparent 70%),
+    radial-gradient(80% 24% at 50% 100%, rgba(34,225,255,.09), transparent 72%);
+}
+.page--game{
+  background-image:
+    radial-gradient(80% 30% at 50% 0%, rgba(255,46,136,.20), transparent 70%),
+    radial-gradient(80% 26% at 50% 100%, rgba(34,225,255,.12), transparent 72%);
+}
+.page--result{
+  background-image:
+    radial-gradient(70% 26% at 50% 4%, rgba(255,46,136,.26), transparent 66%),
+    radial-gradient(70% 22% at 50% 100%, rgba(34,225,255,.1), transparent 74%);
+}
+
+/* 细网格背景 */
+.fx-grid{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(to right, rgba(160,156,200,.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(160,156,200,.05) 1px, transparent 1px);
+  background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(120% 82% at 50% 36%, #000 28%, transparent 92%);
+  mask-image:radial-gradient(120% 82% at 50% 36%, #000 28%, transparent 92%);
+}
+
+.app{
+  position:relative;z-index:1;
+  min-height:100dvh;
+  display:flex;flex-direction:column;
+  padding:0 16px calc(34px + env(safe-area-inset-bottom, 0px));
+}
+
+/* 装到主屏幕（PWA）后：系统自己画状态栏，页面里那条模拟状态栏让位 */
+@media (display-mode: standalone) {
+  .statusbar{display:none}
+  .app{padding-top:env(safe-area-inset-top, 0px)}
+}
+
+/* —— 状态栏 —— */
+.statusbar{
+  position:relative;z-index:1;
+  height:54px;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 2px 0;
+  font-family:var(--font-mono);font-size:var(--fs-12);font-weight:600;letter-spacing:.04em;
+}
+.sb-right{display:flex;align-items:center;gap:5px;opacity:.85}
+.sb-right svg{display:block}
+
+/* —— 顶栏 —— */
+.topbar{
+  position:relative;z-index:1;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px;padding:2px 0;
+}
+.icon-btn{
+  width:44px;height:44px;flex:0 0 auto;
+  display:grid;place-items:center;
+  border:1px solid var(--line);border-radius:var(--r);
+  background:rgba(23,23,48,.6);
+  color:var(--muted);
+  transition:transform var(--dur-fast) var(--ease), border-color var(--dur), color var(--dur);
+}
+.icon-btn:hover{color:var(--text);border-color:var(--line-strong)}
+.icon-btn:active{transform:scale(.94)}
+
+/* —— 灯箱标题 —— */
+.marquee{position:relative;z-index:1;text-align:center;padding:6px 0 0}
+.marquee h1{
+  margin:0;
+  font-size:var(--fs-24);font-weight:700;
+  letter-spacing:.34em;text-indent:.34em;
+  color:#fff;
+  text-shadow:1.5px 0 rgba(34,225,255,.65), -1.5px 0 rgba(255,46,136,.75);
+}
+.marquee p{
+  margin:7px 0 0;
+  font-family:var(--font-mono);
+  font-size:var(--fs-10);letter-spacing:.38em;text-indent:.38em;
+  color:var(--muted);
+}
+.marquee::after{
+  content:"";display:block;margin:11px auto 0;
+  width:96px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--pink),transparent);
+  box-shadow:0 0 10px rgba(255,46,136,.65);
+}
+.marquee--lg h1{font-size:var(--fs-32);letter-spacing:.3em;text-indent:.3em}
+
+/* —— 面板 —— */
+.panel{
+  position:relative;z-index:1;
+  border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(180deg,rgba(23,23,48,.92),rgba(12,12,24,.92));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+}
+
+/* —— 主按钮 —— */
+.btn-primary{
+  position:relative;z-index:1;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  height:56px;width:100%;
+  border-radius:var(--r);
+  background:var(--pink);color:#0B0B16;
+  font-family:var(--font-mono);font-size:var(--fs-16);font-weight:700;
+  letter-spacing:.16em;text-indent:.16em;
+  box-shadow:0 0 0 1px var(--pink),0 0 24px rgba(255,46,136,.4),0 4px 0 var(--pink-deep);
+  transition:transform var(--dur-fast) var(--ease), box-shadow var(--dur);
+}
+.btn-primary:active{transform:translateY(4px);box-shadow:0 0 0 1px var(--pink),0 0 12px rgba(255,46,136,.35)}
+.btn-primary .sub{font-family:var(--font-sans);font-size:var(--fs-12);letter-spacing:.04em;text-indent:0;opacity:.92;font-weight:500}
+
+/* —— 次按钮 —— */
+.btn-ghost{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:48px;padding:0 16px;
+  border:1px solid var(--line);border-radius:var(--r);
+  background:rgba(23,23,48,.6);
+  color:var(--muted);
+  font-size:var(--fs-14);letter-spacing:.02em;
+  transition:transform var(--dur-fast) var(--ease), color var(--dur), border-color var(--dur);
+}
+.btn-ghost:hover{color:var(--text);border-color:var(--line-strong)}
+.btn-ghost:active{transform:scale(.97)}
+.btn-ghost svg{width:17px;height:17px}
+
+/* —— 街机圆键 —— */
+.dbtn{
+  height:54px;min-width:54px;padding:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  border:1px solid var(--line);border-radius:var(--r-pill);
+  background:radial-gradient(120% 120% at 50% 0%,var(--panel-3),#111122);
+  color:var(--muted);
+  font-size:var(--fs-10);letter-spacing:.04em;
+  box-shadow:0 2px 0 rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.07);
+  transition:transform .1s var(--ease), color var(--dur);
+}
+.dbtn:active{transform:translateY(2px);box-shadow:none}
+.dbtn svg{width:18px;height:18px}
+.dbtn b{font-family:var(--font-mono);font-weight:700;color:var(--pink);font-size:var(--fs-10)}
+.dbtn:disabled{opacity:.45}
+
+/* 撑开剩余空间 */
+.spacer{flex:1;min-height:18px}
+
+/* —— 弹层（暂停 / 通关 / 设置 共用） —— */
+.overlay{
+  position:fixed;inset:0;z-index:20;
+  display:none;align-items:center;justify-content:center;
+  padding:24px;
+  background:rgba(6,6,14,.74);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.page--game[data-state="paused"] .overlay--pause,
+.page--game[data-state="clear"] .overlay--clear,
+.page--home[data-state="settings"] .overlay--settings{display:flex}
+.sheet{
+  width:100%;max-width:330px;
+  padding:22px;
+  border:1px solid var(--line-strong);border-radius:3px;
+  background:linear-gradient(180deg,var(--panel-2),#0D0D1C);
+  box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);
+  text-align:center;
+}
+.sheet .k{font-family:var(--font-mono);font-size:var(--fs-10);letter-spacing:.3em;color:var(--muted)}
+.sheet h2{margin:10px 0 0;font-size:var(--fs-24);font-weight:700;letter-spacing:.14em}
+.sheet .sum{
+  margin:14px 0 18px;padding:12px;
+  border:1px solid var(--line);border-radius:var(--r);
+  display:flex;justify-content:space-around;
+}
+.sheet .sum div{display:flex;flex-direction:column;gap:5px}
+.sheet .sum .sk{font-family:var(--font-mono);font-size:var(--fs-10);letter-spacing:.16em;color:var(--muted)}
+.sheet .sum .sv{font-family:var(--font-mono);font-size:var(--fs-16);font-weight:700;font-variant-numeric:tabular-nums}
+.sheet .btn-primary{height:50px;font-size:var(--fs-16)}
+.sheet .rows{display:flex;flex-direction:column;gap:8px}
+.sheet .link{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;margin-top:8px;padding:0 12px;
+  font-size:var(--fs-12);color:var(--muted);
+}
+.sheet .link:hover{color:var(--text)}
+.sheet--clear{border-color:rgba(255,46,136,.45);box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 40px rgba(255,46,136,.18)}
+.sheet--clear h2{
+  margin:8px 0 0;
+  font-family:var(--font-mono);font-size:var(--fs-24);font-weight:700;
+  letter-spacing:.12em;color:#fff;
+  text-shadow:1.5px 0 rgba(34,225,255,.6),-1.5px 0 rgba(255,46,136,.7);
+}
+.sheet--clear .rows{margin-top:16px}
+.clear-score{
+  margin:14px 0 0;
+  font-family:var(--font-mono);font-size:var(--fs-32);font-weight:700;line-height:1;
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 0 22px rgba(255,46,136,.5);
+}
+.clear-stars{display:flex;gap:8px;justify-content:center;margin:12px 0 2px}
+.clear-stars svg{width:22px;height:22px;color:var(--amber);filter:drop-shadow(0 0 8px rgba(255,194,75,.6))}
+.clear-stars svg.off{color:#33305C;filter:none}
+
+/* 小标签 */
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  height:22px;padding:0 8px;
+  border:1px solid rgba(255,46,136,.35);border-radius:var(--r);
+  font-family:var(--font-mono);font-size:var(--fs-10);letter-spacing:.2em;
+  color:var(--pink);background:var(--pink-soft);
+}
+.chip--amber{border-color:rgba(255,194,75,.4);color:var(--amber);background:rgba(255,194,75,.1)}
+.chip--cyan{border-color:rgba(34,225,255,.35);color:var(--cyan);background:var(--cyan-soft)}

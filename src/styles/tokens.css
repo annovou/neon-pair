@@ -1,0 +1,74 @@
+/* 霓虹配对 · 设计变量
+   街机霓虹：近黑底、品红主色、青色信号色、硬边 2px 圆角 */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+:root{
+  /* 底色与表面 */
+  --bg:#08080F;
+  --panel:#101020;
+  --panel-2:#171730;
+  --panel-3:#20203C;
+
+  /* 文字 */
+  --text:#EDEAFB;
+  --muted:#9E9AC8;
+
+  /* 线条 */
+  --line:#2C2950;
+  --line-strong:#3A3770;
+
+  /* 主色与点缀 */
+  --pink:#FF2E88;
+  --pink-deep:#B4105C;
+  --pink-soft:rgba(255,46,136,.13);
+  --cyan:#22E1FF;
+  --cyan-soft:rgba(34,225,255,.12);
+  --amber:#FFC24B;
+
+  /* 字体 */
+  --font-sans:"PingFang SC","HarmonyOS Sans SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono", Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace;
+
+  /* 字号阶梯 */
+  --fs-10:10px;
+  --fs-11:11px;
+  --fs-12:12px;
+  --fs-13:13px;
+  --fs-14:14px;
+  --fs-16:16px;
+  --fs-20:20px;
+  --fs-24:24px;
+  --fs-27:27px;
+  --fs-32:32px;
+  --fs-40:40px;
+
+  /* 形状 */
+  --r:2px;
+  --r-pill:999px;
+
+  /* 动效 */
+  --dur:.18s;
+  --dur-fast:.12s;
+  --ease:cubic-bezier(.32,.72,0,1);
+  --ease-spring:cubic-bezier(.2,1.3,.4,1);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{
+  background-color:var(--bg);
+  color:var(--text);
+  font-family:var(--font-sans);
+  -webkit-font-smoothing:antialiased;
+  min-height:100dvh;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:disabled{cursor:default}
+svg{display:block}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
